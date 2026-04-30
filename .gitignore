@@ -30,3 +30,9 @@ yarn-error.log*
 .idea/
 *.swp
 *.swo
+
+# Local launch config
+.claude/
+
+# Build output
+.next/

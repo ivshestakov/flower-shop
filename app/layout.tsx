@@ -40,7 +40,7 @@ export default function RootLayout({
         <link rel="icon" type="image/png" href="/icons/favicon-32x32.png" />
         <link rel="manifest" href="/manifest.json" />
       </head>
-      <body className="bg-gray-50">
+      <body>
         <RegisterSW />
         {children}
       </body>
