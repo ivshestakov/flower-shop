@@ -1,9 +1,14 @@
 'use client';
 
 import React from 'react';
+import dynamic from 'next/dynamic';
 import { Shop } from '../../data';
 import { ScreenFrame, Pill, ImagePlaceholder, ORANGE, ORANGE_SOFT, INK, MUTED } from '../primitives';
-import { KyivMap } from '../KyivMap';
+
+const RealMap = dynamic(() => import('../RealMap'), {
+  ssr: false,
+  loading: () => <div style={{ width: '100%', height: '100%', background: '#F2EDE5' }} />,
+});
 
 interface ScreenMapProps {
   shops: Shop[];
@@ -16,8 +21,8 @@ export function ScreenMap({ shops, selectedId, onSelectShop, onOpenShop }: Scree
   const selected = shops.find((s) => s.id === selectedId);
   return (
     <ScreenFrame style={{ background: '#F2EDE5' }}>
-      <div style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }}>
-        <KyivMap style="apple" shops={shops} selectedId={selectedId} onSelectShop={onSelectShop} onMapTap={() => onSelectShop(null)} />
+      <div style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, zIndex: 0 }}>
+        <RealMap shops={shops} selectedId={selectedId} onSelectShop={onSelectShop} />
       </div>
 
       <div style={{ position: 'relative', zIndex: 10, padding: '4px 16px 0' }}>
